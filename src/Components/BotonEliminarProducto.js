@@ -11,15 +11,12 @@ const BotonEliminarProducto = ({ id, eliminarProducto }) => {
 
   return (
     <View>
-      {/* Botón pequeño */}
       <TouchableOpacity
         style={styles.boton}
         onPress={() => setVisible(true)}
       >
         <Text style={styles.textoBoton}>🗑️</Text>
       </TouchableOpacity>
-
-      {/* Modal de confirmación */}
       <Modal
         visible={visible}
         transparent
@@ -29,7 +26,6 @@ const BotonEliminarProducto = ({ id, eliminarProducto }) => {
         <View style={styles.overlay}>
           <View style={styles.modal}>
             <Text style={styles.texto}>¿Desea eliminar este producto?</Text>
-
             <View style={styles.fila}>
               <TouchableOpacity
                 style={[styles.botonAccion, styles.cancelar]}
@@ -37,7 +33,6 @@ const BotonEliminarProducto = ({ id, eliminarProducto }) => {
               >
                 <Text style={styles.textoAccion}>Cancelar</Text>
               </TouchableOpacity>
-
               <TouchableOpacity
                 style={[styles.botonAccion, styles.confirmar]}
                 onPress={confirmarEliminar}
@@ -52,17 +47,19 @@ const BotonEliminarProducto = ({ id, eliminarProducto }) => {
   );
 };
 
-
 const styles = StyleSheet.create({
   boton: {
-    padding: 4,
+    padding: 8,
     borderRadius: 5,
     alignItems: "center",
     justifyContent: "center",
     alignSelf: "center",
-    backgroundColor: "#f3f3f7ff",
+    backgroundColor: "#dc3545",
   },
-  textoBoton: { color: "white", fontSize: 14 },
+  textoBoton: { 
+    color: "#fff",
+    fontSize: 14,
+  },
   overlay: {
     flex: 1,
     backgroundColor: "rgba(0,0,0,0.5)",
@@ -86,7 +83,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   cancelar: { backgroundColor: "#ccc" },
-  confirmar: { backgroundColor: "#e63946" },
+  confirmar: { backgroundColor: "#dc3545" },
   textoAccion: { color: "white", fontWeight: "bold" },
 });
 
